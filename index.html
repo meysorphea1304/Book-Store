@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Store</title>
+    
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <style>
+        /* CSS បន្ថែមបន្តិចបន្តួចដើម្បីឱ្យមើលទៅស្អាត */
+        body {
+            font-family: 'Kantumruy Pro', sans-serif; /* ប្រើហ្វុនខ្មែរ */
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.pinimg.com/736x/0e/bb/64/0ebb6477186da4a48ea616925f1573f9.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+        }
+        .product-card {
+            transition: transform 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .map-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Ratio 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Book Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">ទំព័រដើម</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#collection">សៀវភៅ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#location">ទីតាំងហាង</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">ស្វាគមន៍មកកាន់ Book Store</h1>
+            <p class="lead mb-4">ប្រមូលផ្តុំទៅដោយសៀវភៅល្អៗនិងតម្លៃសមរម្យ។</p>
+            <a href="#collection" class="btn btn-light btn-lg text-dark fw-bold">អាចជ្រើសរើសបានតាមចិត្ត</a>
+        </div>
+    </section>
+    <section id="collection" class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">សៀវភៅមកថ្មី</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                        <img src="https://i.pinimg.com/736x/ae/73/3a/ae733af6539c0bc4a58886e5af1cdceb.jpg" alt="សៀវភៅចំណេះដឹងទូទៅ">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">សៀវភៅចំណេះដឹងទូទៅ (Unisex)</h5>
+                            <p class="text-danger fw-bold fs-5">$5.00</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                       <img src="https://i.pinimg.com/736x/53/51/86/535186beb4029a1ea571a3624fd48ec1.jpg" alt="សៀវភៅប្រលោមលោក">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">សៀវភៅប្រលោមលោក</h5>
+                            <p class="text-danger fw-bold fs-5">$3.50</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                        <img src="https://i.pinimg.com/736x/12/0a/83/120a831ba14520211789b5450b4593d5.jpg" alt="សៀវភៅធ្វើម្ហូប ">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">សៀវភៅធ្វើម្ហូប (Casual)</h5>
+                            <p class="text-danger fw-bold fs-5">$4.50</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                       <img src="https://i.pinimg.com/1200x/e8/fd/ff/e8fdff35c629483446dfb3d1e3020095.jpg" alt="សៀវភៅគំនូ">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">សៀវភៅគំនូ </h5>
+                            <p class="text-danger fw-bold fs-5">$3.00</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                        <img src="https://i.pinimg.com/736x/d0/a8/df/d0a8dfd9918bc53b3651ee710b3e2db5.jpg" alt="សៀវភៅគ្រប់ជំនាញ ">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">សៀវភៅគ្រប់ជំនាញ </h5>
+                            <p class="text-danger fw-bold fs-5">$4.50</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 product-card">
+                       <img src="https://i.pinimg.com/736x/1b/a7/eb/1ba7eba13b167d5d43f223f040c9767d.jpg" alt="book adventure">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">Book Adventure</h5>
+                            <p class="text-danger fw-bold fs-5">$5.00</p>
+                            <button class="btn btn-outline-dark w-100">កុម្ម៉ង់ឥឡូវនេះ</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    <section id="location" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">ទីតាំងហាងរបស់ពួកយើង</h2>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <h4 class="fw-bold">Book Store</h4>
+                    <p>📍 អាសយដ្ឋាន៖ ផ្លូវលេខ ១២៣, សង្កាត់បឹងកងកង, ខណ្ឌចំការមន, ភ្នំពេញ, ព្រះរាជាណាចក្រកម្ពុជា។</p>
+                    <p>📞 លេខទូរស័ព្ទ៖ 012 123 456 / 098 345 678</p>
+                    <p>📧 អ៊ីមែល៖ bookstore@mail.com</p>
+                    <p>🕒 ម៉ោងបើក៖ 8:00 AM - 7:00 PM (ជារៀងរាល់ថ្ងៃ)</p>
+                    
+                    <a href="https://maps.app.goo.gl/YourActualGoogleMapsLink" target="_blank" class="btn btn-primary mt-3">
+                        <i class="bi bi-geo-alt-fill"></i> មើលលើ Google Maps
+                    </a>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="map-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15634.332304169722!2d104.912301!3d11.554316!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109513e6398b9e1%3A0x4f70518776685ff1!2sPhnom%20Penh!5e0!3m2!1sen!2skh!4v1700000000000!5m2!1sen!2skh" 
+                            allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 bg-dark text-white text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Book Store. រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+            <p class="small text-muted">Designed with Bootstrap 5</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
